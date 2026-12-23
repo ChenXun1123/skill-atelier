@@ -1,8 +1,10 @@
-# Skill Atelier · AI 技能图鉴
+# Skill Atelier · 开源 AI 技能图鉴
 
 > 把散落的能力，收进一座馆。
 
-**在线预览** → https://chenxun1123.github.io/skill-atelier/
+**在线预览** → https://chenxun1123.github.io/skill-atelier/ · **许可证** [MIT](LICENSE)
+
+一个零依赖的技能图鉴模板：Fork 下来把示例技能换成自己的，就是一个你自己的技能馆。
 
 给本地 AI 技能文件夹做一本可以翻的目录。技能装多了之后，你大概也遇到过这种事：某个东西明明写过，就是想不起来放在哪个文件夹、叫什么名字。
 
@@ -85,7 +87,15 @@ skill-atelier/
 
 ## 非 Windows 用户
 
-`_资源/更新图鉴.ps1` 是 PowerShell 脚本。Mac/Linux 上可以手动改 `catalog.json`，然后把它压缩成一行贴进 `index.html` 里 `/*DATA-START*/` 与 `/*DATA-END*/` 之间：
+`_资源/更新图鉴.ps1` 是 PowerShell 脚本。Mac/Linux 上用 Python 版本即可：
+
+```bash
+python3 _资源/update_catalog.py
+```
+
+它做的事和 ps1 一样：重算每个系列件数、校验 `SKILL.md` 是否存在、把数据注入 `index.html`。只需要 Python 3.6+，无第三方依赖。
+
+如果连 Python 也不想装，也可以手动把 `catalog.json` 压缩成一行贴进 `index.html` 的 `/*DATA-START*/` 与 `/*DATA-END*/` 之间：
 
 ```js
 /*DATA-START*/
@@ -97,10 +107,29 @@ const LIBRARY = { ...这里粘贴 catalog.json 的内容... };
 
 ---
 
+## 投稿
+
+想让自己的东西出现在这里？两条路：
+
+1. **Fork 自己用**（推荐，不需要征求任何人同意）：点右上角 Fork，删掉三条示例技能，换成你自己的，改 `catalog.json`，跑一次更新脚本。
+2. **提 PR 合进主仓库**：如果你有示例、改进或文档补丁，开一个 Pull Request。
+
+提 PR 前请自查：
+
+- 技能**是你原创的**，或你**有再分发许可**；`license` 字段写清来源
+- 不含密钥、token、私人绝对路径、公司内网资料
+- `SKILL.md` 存在，`catalog.json` 字段填全
+
+详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+---
+
 ## 许可
 
+本项目采用 [MIT License](LICENSE)。
+
 - 页面代码（`index.html`、`catalog.json`、脚本）：MIT
-- 三条示例技能：MIT
+- 三条示例技能（`demo-*`）：MIT，内容全部自造
 - 本仓库不包含任何第三方技能；若你要收录别人的技能，请先确认其许可证
 
 设计说明：配色为纸色 `#F3EDE2`、卡色 `#FBF7EF`、墨黑 `#1F1D1A`、海军蓝 `#1E2A44`、砖橙 `#B4552D`、苔绿 `#39543F`；中文衬线用系统宋体，拉丁衬线用 Georgia，等宽用 Cascadia Code / Consolas，全部来自系统字体，不联网加载。

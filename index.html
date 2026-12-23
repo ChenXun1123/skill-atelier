@@ -3,8 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skill Atelier · AI 技能图鉴</title>
-<meta name="description" content="Skill Atelier —— 一个零依赖的本地 AI 技能图鉴：把技能文件夹整理成可以翻的目录，双击即用。">
+<title>Skill Atelier · 开源 AI 技能图鉴</title>
+<meta name="description" content="Skill Atelier —— 一个零依赖的开源 AI 技能图鉴模板：把技能文件夹整理成可以翻的目录，换成你自己的技能就能用。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skill Atelier · 开源 AI 技能图鉴">
+<meta property="og:description" content="把散落的能力收进一座馆：一份 JSON + 一个静态页，把技能文件夹变成可翻的图鉴。零依赖、可 Fork、双击即用。">
+<meta property="og:url" content="https://chenxun1123.github.io/skill-atelier/">
+<meta property="og:image" content="https://chenxun1123.github.io/skill-atelier/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="_资源/icons/library.ico">
 <style>
   :root{
@@ -354,11 +362,12 @@
   <div class="wrap topbar-inner">
     <a class="brand" href="#top" aria-label="Skill Atelier 首页">
       <span class="brand-mark" aria-hidden="true">S</span>
-      <span class="brand-text"><b>SKILL ATELIER</b><span>私 人 技 能 馆 藏</span></span>
+      <span class="brand-text"><b>SKILL ATELIER</b><span>开 源 技 能 馆 藏</span></span>
     </a>
     <div class="top-meta">
       <span class="top-vol">VOL. 01 · 2026</span>
-      <a class="top-link" href="README.md" target="_blank" rel="noopener">说明书 ↗</a>
+      <a class="top-link" id="top-readme" href="README.md" target="_blank" rel="noopener">说明书 ↗</a>
+      <a class="top-link" href="https://github.com/ChenXun1123/skill-atelier" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 </header>
@@ -366,9 +375,9 @@
 <main id="top">
   <section class="wrap hero" aria-labelledby="hero-title">
     <div>
-      <p class="eyebrow">Personal Skill Archive · Vol. 01</p>
+      <p class="eyebrow">Open Source Skill Archive · Vol. 01</p>
       <h1 id="hero-title">把散落的<em>能力</em>，<br>收进一座馆。</h1>
-      <p class="lede">这里为 AI 技能准备了一处私人藏馆：按用途分成学术研究、数据图表、视觉演示三个系列。每件技能都保留完整文件、中文卡片、触发词与使用档案——找得到、唤得起、带得走。</p>
+      <p class="lede">这里为 AI 技能准备了一处开源藏馆：按用途分成学术研究、数据图表、视觉演示三个系列。每件技能都保留完整文件、中文卡片、触发词与使用档案——找得到、唤得起、带得走。整套是模板，换成你自己的技能，它就是你的馆。</p>
       <div class="stats" aria-label="馆藏统计">
         <div class="stat"><b id="stat-skills">3</b><span>件技能</span></div>
         <div class="stat"><b id="stat-cols">03</b><span>个系列</span></div>
@@ -471,119 +480,7 @@
 
 <script>
 /*DATA-START*/
-const LIBRARY = {
-  "schema": "skill-atelier/catalog@1",
-  "name": "Skill Atelier",
-  "brand": "Skill Atelier",
-  "volume": 1,
-  "updated": "2026-12-23",
-  "root": "",
-  "collections": [
-    {
-      "id": "research",
-      "no": "01",
-      "name": "学术研究",
-      "en": "RESEARCH & WRITING",
-      "color": "#39543F",
-      "dir": "01 学术研究",
-      "count": 1,
-      "description": "读得进去，也写得出来——从论文全文对照阅读、结构化批判，到每一处引用的事前核验。"
-    },
-    {
-      "id": "data",
-      "no": "02",
-      "name": "数据图表",
-      "en": "DATA & CHARTS",
-      "color": "#B4552D",
-      "dir": "02 数据图表",
-      "count": 1,
-      "description": "让图上的数字回到表格里，也让你手里的数字画出论文里的样子。"
-    },
-    {
-      "id": "visual",
-      "no": "03",
-      "name": "视觉演示",
-      "en": "VISUAL & DECK",
-      "color": "#1E2A44",
-      "dir": "03 视觉演示",
-      "count": 1,
-      "description": "从一张照片到一幅编辑作品，从一页幻灯片到一整套可编辑的演示。"
-    }
-  ],
-  "skills": [
-    {
-      "id": "demo-paper-notes",
-      "name": "demo-paper-notes",
-      "display": "论文速读笔记",
-      "brief": "把一篇论文压成一页四栏笔记，每个数字都带出处。",
-      "collection": "research",
-      "path": "01 学术研究/demo-paper-notes",
-      "entry": "01 学术研究/demo-paper-notes/SKILL.md",
-      "description": "输入一篇论文的 PDF、DOI 或正文，输出一页结构化笔记：问题、方法、关键数据、可复现点。凡是引用的数字都标注页码或图表号，原文没给的直接写“原文未给”，不做推测。",
-      "triggers": [
-        "帮我速读这篇论文",
-        "这篇论文讲了什么？"
-      ],
-      "tags": [
-        "论文速读",
-        "结构化笔记"
-      ],
-      "version": "1.0.0",
-      "size": "0.01 MB",
-      "source": "示例 · 可自由替换",
-      "license": "MIT（示例内容）",
-      "note": "四栏分别是问题、方法、关键数据、可复现点。把这份 SKILL.md 换成你自己的，就是一条新技能。"
-    },
-    {
-      "id": "demo-chart-export",
-      "name": "demo-chart-export",
-      "display": "数据出图 · 300 dpi",
-      "brief": "把表格变成论文能用的图，附矢量版和可复现脚本。",
-      "collection": "data",
-      "path": "02 数据图表/demo-chart-export",
-      "entry": "02 数据图表/demo-chart-export/SKILL.md",
-      "description": "读一份 CSV 或 Excel，按指定图型输出 300 dpi 的 PNG、一份矢量 PDF，以及一段能重跑出同一张图的脚本。缺值留空不补零，轴范围按真实数据，不为了好看删离群点。",
-      "triggers": [
-        "把这份数据画成图",
-        "帮我出一张 300 dpi 的柱状图"
-      ],
-      "tags": [
-        "数据可视化",
-        "300dpi",
-        "矢量导出"
-      ],
-      "version": "1.0.0",
-      "size": "0.01 MB",
-      "source": "示例 · 可自由替换",
-      "license": "MIT（示例内容）",
-      "note": "缺值留空、不补零；轴范围按真实数据，不做视觉夸张。"
-    },
-    {
-      "id": "demo-cover-gen",
-      "name": "demo-cover-gen",
-      "display": "照片转封面 · 明信片",
-      "brief": "一张旅行照片，加上标题、时间地点和署名，变成有留白的封面。",
-      "collection": "visual",
-      "path": "03 视觉演示/demo-cover-gen",
-      "entry": "03 视觉演示/demo-cover-gen/SKILL.md",
-      "description": "拿一张照片和一行信息，重排成 1600×2000 的竖版封面或明信片：保留原始构图，上下留白，标题用衬线字体，时间地点放右下角小字。同时给一份可改字的 SVG 版本。",
-      "triggers": [
-        "把这张照片做成明信片",
-        "给这张图配个标题和署名"
-      ],
-      "tags": [
-        "明信片",
-        "版式",
-        "照片重排"
-      ],
-      "version": "1.0.0",
-      "size": "0.01 MB",
-      "source": "示例 · 可自由替换",
-      "license": "MIT（示例内容）",
-      "note": "只做版式，不动照片本身的颜色和光影。"
-    }
-  ]
-};
+const LIBRARY = {"schema":"skill-atelier/catalog@1","name":"Skill Atelier","brand":"Skill Atelier","volume":1,"updated":"2026-12-23","root":"","collections":[{"id":"research","no":"01","name":"学术研究","en":"RESEARCH & WRITING","color":"#39543F","dir":"01 学术研究","count":1,"description":"读得进去，也写得出来——从论文全文对照阅读、结构化批判，到每一处引用的事前核验。"},{"id":"data","no":"02","name":"数据图表","en":"DATA & CHARTS","color":"#B4552D","dir":"02 数据图表","count":1,"description":"让图上的数字回到表格里，也让你手里的数字画出论文里的样子。"},{"id":"visual","no":"03","name":"视觉演示","en":"VISUAL & DECK","color":"#1E2A44","dir":"03 视觉演示","count":1,"description":"从一张照片到一幅编辑作品，从一页幻灯片到一整套可编辑的演示。"}],"skills":[{"id":"demo-paper-notes","name":"demo-paper-notes","display":"论文速读笔记","brief":"把一篇论文压成一页四栏笔记，每个数字都带出处。","collection":"research","path":"01 学术研究/demo-paper-notes","entry":"01 学术研究/demo-paper-notes/SKILL.md","description":"输入一篇论文的 PDF、DOI 或正文，输出一页结构化笔记：问题、方法、关键数据、可复现点。凡是引用的数字都标注页码或图表号，原文没给的直接写“原文未给”，不做推测。","triggers":["帮我速读这篇论文","这篇论文讲了什么？"],"tags":["论文速读","结构化笔记"],"version":"1.0.0","size":"0.01 MB","source":"示例 · 可自由替换","license":"MIT（示例内容）","note":"四栏分别是问题、方法、关键数据、可复现点。把这份 SKILL.md 换成你自己的，就是一条新技能。"},{"id":"demo-chart-export","name":"demo-chart-export","display":"数据出图 · 300 dpi","brief":"把表格变成论文能用的图，附矢量版和可复现脚本。","collection":"data","path":"02 数据图表/demo-chart-export","entry":"02 数据图表/demo-chart-export/SKILL.md","description":"读一份 CSV 或 Excel，按指定图型输出 300 dpi 的 PNG、一份矢量 PDF，以及一段能重跑出同一张图的脚本。缺值留空不补零，轴范围按真实数据，不为了好看删离群点。","triggers":["把这份数据画成图","帮我出一张 300 dpi 的柱状图"],"tags":["数据可视化","300dpi","矢量导出"],"version":"1.0.0","size":"0.01 MB","source":"示例 · 可自由替换","license":"MIT（示例内容）","note":"缺值留空、不补零；轴范围按真实数据，不做视觉夸张。"},{"id":"demo-cover-gen","name":"demo-cover-gen","display":"照片转封面 · 明信片","brief":"一张旅行照片，加上标题、时间地点和署名，变成有留白的封面。","collection":"visual","path":"03 视觉演示/demo-cover-gen","entry":"03 视觉演示/demo-cover-gen/SKILL.md","description":"拿一张照片和一行信息，重排成 1600×2000 的竖版封面或明信片：保留原始构图，上下留白，标题用衬线字体，时间地点放右下角小字。同时给一份可改字的 SVG 版本。","triggers":["把这张照片做成明信片","给这张图配个标题和署名"],"tags":["明信片","版式","照片重排"],"version":"1.0.0","size":"0.01 MB","source":"示例 · 可自由替换","license":"MIT（示例内容）","note":"只做版式，不动照片本身的颜色和光影。"}]};
 /*DATA-END*/
 
 (function () {
@@ -599,8 +496,24 @@ const LIBRARY = {
     "thu-digitizer": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M7 15l4-4 3 2 5-6"/><circle cx="7" cy="15" r="1.2"/><circle cx="11" cy="11" r="1.2"/><circle cx="14" cy="13" r="1.2"/><circle cx="19" cy="7" r="1.2"/></svg>',
     "photo-abstract-editorial": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M5 12h14"/><circle cx="12" cy="7.5" r="1.8"/><path d="M8 17.5c2.5-2 5.5-2 8 0"/></svg>',
     "vector-deck": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M12 16v4M8 20h8"/><path d="M6.5 12.5c2.5-3.5 4.5 1.5 8-2.5"/></svg>',
-    "拾页ppt": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="15" rx="1.6"/><path d="M4 7.5v11A1.5 1.5 0 0 0 5.5 20H16"/><path d="M10 7.5h7M10 11h7M10 14.5h4"/></svg>'
+    "拾页ppt": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="15" rx="1.6"/><path d="M4 7.5v11A1.5 1.5 0 0 0 5.5 20H16"/><path d="M10 7.5h7M10 11h7M10 14.5h4"/></svg>',
+    "demo-paper-notes": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4.5"/><path d="M15.5 16h1"/></svg>',
+    "demo-chart-export": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="1.5"/><path d="M3 10h12M3 14h12M7 6v12"/><path d="M14 10l6-6M15 3h5v5"/></svg>',
+    "demo-cover-gen": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="14" rx="2"/><circle cx="8" cy="9.5" r="1.6"/><path d="M4 16.5l4.5-3.5 3 2.5 3.5-3 3.5 3"/></svg>',
+    research: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 4v13"/></svg>',
+    data: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 17v-4M12 17V9M16 17v-6"/></svg>',
+    visual: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>',
+    "default": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>'
   };
+
+  /* 线上（GitHub Pages）与本地双击，链接与复制行为不同 */
+  const REPO = "ChenXun1123/skill-atelier";
+  const REPO_BRANCH = "main";
+  const REPO_URL = "https://github.com/" + REPO;
+  const IS_REMOTE = location.protocol === "http:" || location.protocol === "https:";
+  function repoUrl(kind, path) {
+    return REPO_URL + "/" + kind + "/" + REPO_BRANCH + "/" + encodeURI(String(path || ""));
+  }
 
   const $ = function (sel, root) { return (root || document).querySelector(sel); };
   const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -673,7 +586,7 @@ const LIBRARY = {
         var idx = SKILLS.indexOf(s) + 1;
         return '<article class="card" role="button" tabindex="0" data-id="' + esc(s.id) + '" aria-label="打开技能档案：' + esc(s.name) + ' ' + esc(s.display) + '">' +
           '<div class="card-top"><span class="card-index">' + pad2(idx) + ' / ' + pad2(TOTAL) + '</span>' +
-            '<span class="card-glyph">' + (GLYPHS[s.id] || "") + '</span></div>' +
+            '<span class="card-glyph">' + (GLYPHS[s.id] || GLYPHS[s.collection] || GLYPHS["default"] || "") + '</span></div>' +
           '<p class="card-id">' + esc(s.name) + '</p>' +
           '<h3 class="card-title">' + esc(s.display) + '</h3>' +
           '<p class="card-desc">' + esc(s.brief) + '</p>' +
@@ -721,6 +634,7 @@ const LIBRARY = {
 
   /* ---------- copy helpers ---------- */
   function getRoot() {
+    if (IS_REMOTE) return REPO_URL;
     try {
       if (location.protocol === "file:") {
         var p = decodeURIComponent(location.pathname);
@@ -783,8 +697,19 @@ const LIBRARY = {
     $("#meta-size").textContent = s.size || "—";
     $("#meta-license").textContent = s.license || "—";
     $("#meta-source").textContent = s.source || "—";
-    $("#modal-skillmd").href = encodeURI(s.path + "/SKILL.md");
-    $("#modal-folder").href = encodeURI(s.path) + "/";
+    var mdLink = $("#modal-skillmd");
+    var folderLink = $("#modal-folder");
+    if (IS_REMOTE) {
+      mdLink.href = repoUrl("blob", s.path + "/SKILL.md");
+      mdLink.textContent = "在 GitHub 查看 SKILL.md ↗";
+      folderLink.href = repoUrl("tree", s.path);
+      folderLink.textContent = "在 GitHub 浏览文件夹 ↗";
+    } else {
+      mdLink.href = encodeURI(s.path + "/SKILL.md");
+      mdLink.textContent = "打开 SKILL.md ↗";
+      folderLink.href = encodeURI(s.path) + "/";
+      folderLink.textContent = "浏览文件夹 ↗";
+    }
     document.documentElement.style.overflow = "hidden";
     dialog.showModal();
     $(".modal-scroll", dialog).scrollTop = 0;
@@ -820,14 +745,19 @@ const LIBRARY = {
 
   $("#copy-path").addEventListener("click", function (e) {
     if (!currentSkill) return;
-    var full = getRoot() + "\\" + currentSkill.path.replace(/\//g, "\\");
     var btn = e.currentTarget;
+    if (IS_REMOTE) {
+      copyText(repoUrl("tree", currentSkill.path)).then(function (ok) { flash(btn, ok ? "已复制链接 ✓" : "复制失败"); });
+      return;
+    }
+    var full = getRoot() + "\\" + currentSkill.path.replace(/\//g, "\\");
     copyText(full).then(function (ok) { flash(btn, ok ? "已复制路径 ✓" : "复制失败"); });
   });
 
   $("#hero-copy").addEventListener("click", function (e) {
     var btn = e.currentTarget;
-    copyText(getRoot() + "\\").then(function (ok) { flash(btn, ok ? "已复制库路径 ✓" : "复制失败"); });
+    var text = IS_REMOTE ? REPO_URL : getRoot() + "\\";
+    copyText(text).then(function (ok) { flash(btn, ok ? (IS_REMOTE ? "已复制仓库地址 ✓" : "已复制库路径 ✓") : "复制失败"); });
   });
 
   /* ---------- events ---------- */
@@ -878,6 +808,16 @@ const LIBRARY = {
   renderCollections();
   applyFilters();
   $("#footer-path").textContent = getRoot() || "本地技能库";
+
+  // 线上（Pages）时按钮语义改成"复制链接"，本地双击保持"复制路径"
+  if (IS_REMOTE) {
+    var heroCopy = $("#hero-copy");
+    if (heroCopy) heroCopy.textContent = "复制仓库地址";
+    var pathCopy = document.getElementById("copy-path");
+    if (pathCopy) pathCopy.textContent = "复制技能链接";
+    var readmeLink = document.getElementById("top-readme");
+    if (readmeLink) readmeLink.href = REPO_URL + "#readme";
+  }
 
   // hero 统计按实际数据实时计算，避免手改数字后对不上
   var statSkills = $("#stat-skills"), statCols = $("#stat-cols");
