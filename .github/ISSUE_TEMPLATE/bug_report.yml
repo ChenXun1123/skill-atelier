@@ -1,0 +1,48 @@
+name: 报告问题
+description: 页面错位、按钮失灵、脚本报错、数据不显示
+title: "[问题] "
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: 你在哪里打开它
+      options:
+        - 本地双击 index.html
+        - GitHub Pages 在线版
+        - Fork 后自己部署的
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 系统与浏览器
+      placeholder: Windows 11 / Edge 131
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 尽量具体，有报错就把红字贴上来
+      placeholder: 点"浏览文件夹"跳到 404 页面，地址是 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expect
+    attributes:
+      label: 你期望它怎样
+      placeholder: 应该在 GitHub 上打开对应文件夹
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 ...
+        2. 点 ...
+        3. 看到 ...
