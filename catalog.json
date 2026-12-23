@@ -1,0 +1,113 @@
+{
+  "schema": "skill-atelier/catalog@1",
+  "name": "Skill Atelier",
+  "brand": "Skill Atelier",
+  "volume": 1,
+  "updated": "2026-12-23",
+  "root": "",
+  "collections": [
+    {
+      "id": "research",
+      "no": "01",
+      "name": "学术研究",
+      "en": "RESEARCH & WRITING",
+      "color": "#39543F",
+      "dir": "01 学术研究",
+      "count": 1,
+      "description": "读得进去，也写得出来——从论文全文对照阅读、结构化批判，到每一处引用的事前核验。"
+    },
+    {
+      "id": "data",
+      "no": "02",
+      "name": "数据图表",
+      "en": "DATA & CHARTS",
+      "color": "#B4552D",
+      "dir": "02 数据图表",
+      "count": 1,
+      "description": "让图上的数字回到表格里，也让你手里的数字画出论文里的样子。"
+    },
+    {
+      "id": "visual",
+      "no": "03",
+      "name": "视觉演示",
+      "en": "VISUAL & DECK",
+      "color": "#1E2A44",
+      "dir": "03 视觉演示",
+      "count": 1,
+      "description": "从一张照片到一幅编辑作品，从一页幻灯片到一整套可编辑的演示。"
+    }
+  ],
+  "skills": [
+    {
+      "id": "demo-paper-notes",
+      "name": "demo-paper-notes",
+      "display": "论文速读笔记",
+      "brief": "把一篇论文压成一页四栏笔记，每个数字都带出处。",
+      "collection": "research",
+      "path": "01 学术研究/demo-paper-notes",
+      "entry": "01 学术研究/demo-paper-notes/SKILL.md",
+      "description": "输入一篇论文的 PDF、DOI 或正文，输出一页结构化笔记：问题、方法、关键数据、可复现点。凡是引用的数字都标注页码或图表号，原文没给的直接写“原文未给”，不做推测。",
+      "triggers": [
+        "帮我速读这篇论文",
+        "这篇论文讲了什么？"
+      ],
+      "tags": [
+        "论文速读",
+        "结构化笔记"
+      ],
+      "version": "1.0.0",
+      "size": "0.01 MB",
+      "source": "示例 · 可自由替换",
+      "license": "MIT（示例内容）",
+      "note": "四栏分别是问题、方法、关键数据、可复现点。把这份 SKILL.md 换成你自己的，就是一条新技能。"
+    },
+    {
+      "id": "demo-chart-export",
+      "name": "demo-chart-export",
+      "display": "数据出图 · 300 dpi",
+      "brief": "把表格变成论文能用的图，附矢量版和可复现脚本。",
+      "collection": "data",
+      "path": "02 数据图表/demo-chart-export",
+      "entry": "02 数据图表/demo-chart-export/SKILL.md",
+      "description": "读一份 CSV 或 Excel，按指定图型输出 300 dpi 的 PNG、一份矢量 PDF，以及一段能重跑出同一张图的脚本。缺值留空不补零，轴范围按真实数据，不为了好看删离群点。",
+      "triggers": [
+        "把这份数据画成图",
+        "帮我出一张 300 dpi 的柱状图"
+      ],
+      "tags": [
+        "数据可视化",
+        "300dpi",
+        "矢量导出"
+      ],
+      "version": "1.0.0",
+      "size": "0.01 MB",
+      "source": "示例 · 可自由替换",
+      "license": "MIT（示例内容）",
+      "note": "缺值留空、不补零；轴范围按真实数据，不做视觉夸张。"
+    },
+    {
+      "id": "demo-cover-gen",
+      "name": "demo-cover-gen",
+      "display": "照片转封面 · 明信片",
+      "brief": "一张旅行照片，加上标题、时间地点和署名，变成有留白的封面。",
+      "collection": "visual",
+      "path": "03 视觉演示/demo-cover-gen",
+      "entry": "03 视觉演示/demo-cover-gen/SKILL.md",
+      "description": "拿一张照片和一行信息，重排成 1600×2000 的竖版封面或明信片：保留原始构图，上下留白，标题用衬线字体，时间地点放右下角小字。同时给一份可改字的 SVG 版本。",
+      "triggers": [
+        "把这张照片做成明信片",
+        "给这张图配个标题和署名"
+      ],
+      "tags": [
+        "明信片",
+        "版式",
+        "照片重排"
+      ],
+      "version": "1.0.0",
+      "size": "0.01 MB",
+      "source": "示例 · 可自由替换",
+      "license": "MIT（示例内容）",
+      "note": "只做版式，不动照片本身的颜色和光影。"
+    }
+  ]
+}
